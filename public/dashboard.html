@@ -5,88 +5,90 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Dashboard</title>
    <link rel="icon" href="./assets/img/favicon.ico">
-   <link rel="stylesheet" href="./styles/style.css">
+   <link rel="stylesheet" href="./styles/dashboard.css">
    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
    <style>
-      header, .mainBody {
+      header, main {
          opacity: 0;
       }
    </style>
 </head>
 <body>
-   <header class="flex-container">
-
-      <div class="left">
-         <button class="headerButton" id="homeButton" >
-            <i class="material-icons" id="homeIcon">home</i>
-            <p class="headerParagraph">Home</p>
-         </button>
-      </div>
-        
-      <div class="center">
-         <h1 class="title">Area Personale</h1>
-      </div>
-        
-      <div class="right">
-         <button class="headerButton" id="blank">
-            <i class="material-icons" id="blank">home</i>
-            <p class="headerParagraph" id="blank">home</p>
-         </button>
-      </div>
-   </header>
-
-   <div class="mainBody" id="dashboard">
-      <div class="accountInfo">
-         <h2 class="subtitle">Nome account: <span id="accountName">Lorem ipsum</span></h2>
-         <h2 class="subtitle"><span id="accountEmail"></span></h2>
-         <h2 class="subtitle">Account creato il <span id="accountCreatedAt">dolor sit amet</span></h2>
-         <a class="subtitle" id="vipMessage" href="/vip"></a>
-         <div class="modifyAccount">
-            <button class="innerButton" id="modifyAccountButton">
-               <i class="material-symbols-outlined" id="modifyAccountIcon">person_edit</i>
-               <p>Modifica i dati dell'account</p>
+   <header>
+        <div class="header-left">
+            <button class="btn header-button" id="homeButton">
+                <i class="material-icons" id="homeIcon">home</i>
+                <span class="header-label">Home</span>
             </button>
-            <button class="innerButton" id="logoutButton">
-               <i class="material-symbols-outlined" id="modifyAccountIcon">logout</i>
-               <p>Logout</p>
+        </div>
+        
+        <div class="">
+            <h1 class="header-title">area personale</h1>
+        </div>
+        
+        <div class="header-right">
+            <button class="btn header-button hidden" id="settingsButton">
+                <span class="header-label">Settings</span>
+                <i class="material-icons" id="settingsIcon">settings</i>
+            </button>
+        </div>
+    </header>
+
+   <main class="dashboard" id="dashboard">
+      <section class="card account-info">
+         <p class="account-line">Nome account: <span id="accountName">Lorem ipsum</span></p>
+         <p class="account-line"><span id="accountEmail"></span></p>
+         <p class="account-line">Account creato il <span id="accountCreatedAt">dolor sit amet</span></p>
+         <a class="subtitle" id="vipMessage" href="/vip"></a>
+
+         <div class="account-actions">
+            <button class="btn btn-small" id="modifyAccountButton">
+               <i class="material-symbols-outlined" aria-hidden="true">person_edit</i>
+               <span>Modifica i dati dell'account</span>
+            </button>
+            <button class="btn btn-small" id="logoutButton">
+               <i class="material-symbols-outlined" aria-hidden="true">logout</i>
+               <span>Logout</span>
             </button>
          </div>
-      </div>
+      </section>
 
       <div class="overlay hidden" id="changeAccountInfo">
          <div class="popup">
-            <h1 class="inner">Modifica le informazioni dell'account</h1>
-            <form id="change-account-form" class="change-account-form">
+            <h2 class="card-title">Modifica le informazioni dell'account</h2>
 
-               <div class="innerFormSection">
-                  <h3>Conferma la password attuale:</h3>
+            <form id="change-account-form">
+               <label class="form-field">
+                  Conferma la password attuale:
                   <input type="password" id="changeConfirmPassword" name="confirmPassword" required>
-               </div>
-               <div class="innerFormSection">
-                  <h3>Inserisci il nuovo nome utente:</h3>
+               </label>
+               <label class="form-field">
+                  Inserisci il nuovo nome utente:
                   <input type="text" id="changeAccountName" name="newUsername">
-               </div>
-               <div class="innerFormSection">
-                  <h3>Inserisci la nuova mail:</h3>
+               </label>
+               <label class="form-field">
+                  Inserisci la nuova mail:
                   <input type="text" id="changeAccountEmail" name="newEmail">
-               </div>
-               <div class="innerFormSection">
-                  <h3>Inserisci la nuova password:</h3>
+               </label>
+               <label class="form-field">
+                  Inserisci la nuova password:
                   <input type="password" id="changePassword" name="newPassword">
-               </div>
+               </label>
 
-               <div class="popupButtons">
-                  <button class="innerButton" id="saveAccountInfo"   type="submit">Salva informazioni</button>
-                  <button class="innerButton" id="cancelAccountInfo" type="reset">Annulla operazione</button>
+               <div class="popup-buttons">
+                  <button class="btn" id="saveAccountInfo"   type="submit">Salva informazioni</button>
+                  <button class="btn" id="cancelAccountInfo" type="reset">Annulla operazione</button>
                </div>
             </form>
          </div>
       </div>
-   </div>
+   </main>
+
    <footer>
       <span>Copyright © 2025-2026 Stefano Carletti -- MIT license</span>
    </footer>
+
    <script src="./scripts/script.js"></script>
    <script src="./scripts/auth.js"></script>
    <script>
@@ -100,7 +102,7 @@
          }
 
          const header = document.getElementsByTagName("header")[0];
-         const mainBody = document.getElementsByClassName("mainBody")[0];
+         const mainBody = document.getElementsByTagName("main")[0];
 
          if (header) header.style.opacity = '1';
          if (mainBody) mainBody.style.opacity = '1';

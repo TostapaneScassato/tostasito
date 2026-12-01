@@ -2,63 +2,53 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tostasito</title>
     <link rel="icon" href="./assets/img/favicon.ico">
-    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./styles/homePage.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
 </head>
 <body>
-    <header class="flex-container">
-
-        <div class="left">
-            <button class="headerButton" id="homeButton">
+    <header>
+        <div class="header-left">
+            <button class="btn header-button" id="homeButton">
                 <i class="material-icons" id="homeIcon">home</i>
-                <p class="headerParagraph">Home</p>
+                <span class="header-label">Home</span>
             </button>
         </div>
         
-        <div class="center">
-            <h1 class="title">BENVENUTO</h1>
+        <div class="">
+            <h1 class="header-title">benvenuto</h1>
         </div>
         
-        <div class="right">
-            <button class="headerButton" id="settingsButton">
-                <p class="headerParagraph">Settings</p>
+        <div class="header-right">
+            <button class="btn header-button" id="settingsButton">
+                <span class="header-label">Settings</span>
                 <i class="material-icons" id="settingsIcon">settings</i>
             </button>
         </div>
-
     </header>
 
-    <div class="mainBody">
-        <button class="mainButton" id="schoolButton">
+    <main class="home">
+        <a class="btn home-card" href="/school">
             <i class="material-icons" id="schoolIcon">school</i>
-            <p class="mainParagraph">Gestore Scolastico</p>
-        </button>
-        <button class="mainButton" id="hiddenPagesButton">
+            <span class="mainParagraph">Gestore Scolastico</span>
+        </a>
+        <a class="btn home-card" href="/hiddenPages">
             <i class="material-icons" id="schoolIcon">lock</i>
-            <p class="mainParagraph">Pagine Nascoste</p>
-        </button>
-        <button class="mainButton" id="minesweeperButton">
+            <span class="mainParagraph">Pagine Nascoste</span>
+        </a>
+        <a class="btn home-card" href="/minesweeper">
             <i class="material-symbols-outlined" id="minesweeperIcon">explosion</i>
-            <p class="mainParagraph">Campo Minato</p>
-        </button>
-    </div>
+            <span class="mainParagraph">Campo Minato</span>
+        </a>
+    </main>
+
     <footer>
         <span>Copyright © 2025-2026 Stefano Carletti -- MIT license</span>
     </footer>
 
     <script src="./scripts/script.js"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            
-            var width = (window.innerWidth > 0) ? window.innerWidth : screen.width;
-
-            if(width < 1100) {
-                alert("WARNING,\nyou are using a non-optimal device width. If you decide to continue anyway, beware that some functionalities may appear broken, and the overall User Experience might be disrupted.\nTo solve this problem, we reccomend you use a wider monitor (at least 1100px).")
-            }
-        })
-    </script>
 </body>
 </html>

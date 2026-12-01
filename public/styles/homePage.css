@@ -1,0 +1,61 @@
+@import url(style.css);
+
+/* - - - - - layout - - - - - */
+.home {
+   display: grid;
+   gap: var(--space-3);
+   width: min(100%, 60rem);
+   margin-inline: auto;
+   padding: var(--space-4) var(--space-3);
+   align-content: start;
+}
+
+/* - - - - - cards - - - - - */
+.home-card {
+   gap: var(--space-3);
+   
+   min-height: var(--tap-size-m);
+   padding: var(--space-3);
+
+   border-radius: var(--radius-m);
+   font-size: var(--fs-m);
+}
+
+.home-card .material-icons,
+.home-card .material-symbols-outlined {
+   font-size: var(--fs-xl);
+}
+
+/* - - - - - media query - - - - - */
+/* tablets */
+@media (min-width: 800px) { /* 800 instead of 600. card title wraps below this*/
+   .home {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+   }
+
+   .home-card {
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--space-4);
+      text-align: center;
+   }
+
+   .home-card .material-icons,
+   .home-card .material-symbols-outlined {
+      font-size: var(--fs-xxl);
+   }
+}
+
+/* desktops */
+@media (min-width: 1000px) {   
+   .home {
+      gap: var(--space-5);
+      padding-top: var(--space-6);
+   }
+
+   .home-card {
+      padding: var(--space-5);
+      font-size: var(--fs-l);
+   }
+}

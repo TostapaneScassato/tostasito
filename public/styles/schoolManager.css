@@ -1,0 +1,217 @@
+@import url(style.css);
+
+/* - - - - - layout - - - - - */
+.school {
+   display: grid;
+   align-content: start;
+   gap: var(--space-3);
+   width: min(100%, 75rem);
+   margin-inline: auto;
+   padding: var(--space-3);
+   grid-template-columns: minmax(0, 1fr);
+}
+
+/* - - - - - schedule - - - - - */
+.table-wrapper {
+   width: 100%;
+   overflow-x: auto;
+}
+
+.schedule-table {
+   margin-inline: auto;
+   padding: var(--space-2);
+   border: var(--border-thin) solid var(--text-strong);
+   border-radius: var(--radius-l);
+   font-size: var(--fs-xs);
+   text-align: center;
+   white-space: nowrap;
+}
+
+.schedule-table th,
+.schedule-table td {
+   padding: var(--space-1) var(--space-2);
+   border-radius: var(--radius-s);
+}
+
+.schedule-table thead th {
+   background-color: var(--table-header-bg);
+}
+
+.schedule-table tbody tr:nth-child(even) {
+   background-color: var(--row-alt-bg);
+}
+
+.schedule-table th:first-child {
+   position: sticky;
+   left: 0;
+}
+
+.schedule-table tbody th {
+   background-color: var(--card-bg);
+}
+
+.schedule-table tbody tr:nth-child(even) th {
+   background-color: var(--row-alt-bg);
+}
+
+.schedule-form {
+   overflow-x: auto;
+}
+
+.form-row {
+   display: grid;
+   grid-template-columns: repeat(6, minmax(5.5rem, 1fr));
+   gap: var(--space-1);
+   margin-top: var(--space-2);
+}
+
+.schedule-select {
+   padding: var(--space-1);
+   font-size: var(--fs-xs);
+   text-align: center;
+}
+
+/* - - - - - countdown - - - - - */
+.chart-area {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: var(--space-3);
+   font-size: var(--fs-m);
+}
+
+.chart-canvas {
+   width: min(100%, 300px);
+   height: auto;
+   padding: var(--space-2);
+   border-radius: 50%;
+   background-color: var(--pie-bg);
+   cursor: help;
+}
+
+.chart-tooltip {
+   position: absolute;
+   padding: var(--space-1) var(--space-2);
+   background-color: var(--row-alt-bg);
+   border-radius: var(--radius-s);
+   font-size: var(--fs-s);
+   opacity: 0;
+   pointer-events: none;
+   transition: opacity var(--transition-medium);
+}
+
+.chart-canvas:hover + .chart-tooltip {
+   opacity: 1;
+}
+
+.chart-details {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   text-align: center;
+}
+
+.chart-details p {
+   margin: var(--space-2) 0;
+}
+
+/* - - - - - tests - - - - - */
+.test-list {
+   width: 100%;
+   max-height: 18rem;
+   overflow-y: auto;
+   padding: var(--space-2);
+   border: var(--border-thin) solid var(--text-strong);
+   border-radius: var(--radius-m);
+   font-size: var(--fs-m);
+   scrollbar-width: thin;
+}
+.test-list:empty {
+   display: none;
+}
+
+.delete-test-button {
+   display: inline-flex;
+   padding: var(--space-1);
+   background: none;
+   border: none;
+   color: var(--text-strong);
+   transition: color var(--transition-fast);
+}
+.delete-test-button:hover {
+   color: var(--danger);
+}
+
+.test-inputs {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: var(--space-4);
+}
+
+.test-label {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: var(--space-2);
+   font-size: var(--fs-l);
+}
+
+.test-label input,
+.test-label select {
+   padding: var(--space-1) var(--space-2);
+   font-size: var(--fs-m);
+}
+
+.test-label input[type="date"],
+.test-label select {
+   min-height: var(--tap-size-s);
+}
+
+.test-label input[type="checkbox"] {
+   width: 1.5rem;
+   height: 1.5rem;
+   accent-color: var(--text-strong);
+}
+
+.test-item {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: var(--space-2);
+   margin: var(--space-1) 0;
+   padding: var(--space-2);
+   border: var(--border-thin) solid var(--text-strong-hover);
+   border-radius: var(--radius-s);
+}
+
+/* - - - - - media query - - - - - */
+/* tablets */
+@media (min-width: 600px) {
+   .schedule-table {
+      font-size: var(--fs-s);
+   }
+
+   .chart-area {
+      flex-direction: row;
+      justify-content: center;
+   }
+
+   .test-inputs {
+      flex-direction: row;
+      justify-content: center;
+      align-items: flex-start;
+   }
+}
+
+/* desktops */
+@media (min-width: 1000px) {   
+   .school {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: var(--space-4);
+   }
+
+   .schedule-table {
+      font-size: var(--fs-m);
+   }
+}

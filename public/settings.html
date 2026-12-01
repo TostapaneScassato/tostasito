@@ -2,43 +2,44 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Impostazioni</title>
     <link rel="icon" href="./assets/img/favicon.ico">
-    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./styles/settings.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
 <body>
-    <header class="flex-container">
-
-        <div class="left">
-            <button class="headerButton" id="homeButton" >
+    <header>
+        <div class="header-left">
+            <button class="btn header-button" id="homeButton">
                 <i class="material-icons" id="homeIcon">home</i>
-                <p class="headerParagraph">Home</p>
+                <span class="header-label">Home</span>
             </button>
         </div>
         
-        <div class="center">
-            <h1 class="title">Impostazioni</h1>
+        <div class="">
+            <h1 class="header-title">impostazioni</h1>
         </div>
         
-        <div class="right">
-            <button class="headerButton" id="loginButton">
+        <div class="header-right">
+            <button class="btn header-button" id="loginButton">
                 <i class="material-icons" id="loginIcon">account_circle</i>
-                <p class="headerParagraph">Login</p>
+                <span class="header-label">Login</span>
             </button>
         </div>
     </header>
 
-    <div class="mainBody">
-        <button class="mainButton" id="theme-toggle">
-            <i class="material-icons">bed</i>
+    <main class="settings">
+        <button class="btn settings-item" id="theme-toggle">
+            <i class="material-icons" aria-hidden="true">bed</i>
             <p class="mainParagraph">Modalità Scura</p>
         </button>
-        <button class="mainButton" id="dashboardButton">
+        <a class="btn settings-item" href="/dashboard">
             <i class="material-icons">bed</i>
             <p class="mainParagraph">Area Personale</p>
-        </button>
-    </div>
+        </a>
+    </main>
+    
     <footer>
         <span>Copyright © 2025-2026 Stefano Carletti -- MIT license</span>
     </footer>

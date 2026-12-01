@@ -2,149 +2,163 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Gestore scolastico</title>
     <link rel="icon" href="./assets/img/favicon.ico">
-    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./styles/schoolManager.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
 <body>
-    <header class="flex-container">
-        <div class="left">
-            <button class="headerButton" id="homeButton">
+    <header>
+        <div class="header-left">
+            <button class="btn header-button" id="homeButton">
                 <i class="material-icons" id="homeIcon">home</i>
-                <p class="headerParagraph">Home</p>
+                <span class="header-label">Home</span>
             </button>
         </div>
-        <div class="center">
-            <h1 class="title">Gestore scolastico</h1>
+        
+        <div class="">
+            <h1 class="header-title">Gestore scolastico</h1>
         </div>
-        <div class="right">
-            <button class="headerButton" id="blank">
-                <i class="material-icons" id="blank">home</i>
-                <p class="headerParagraph" id="blank">Home</p>
+        
+        <div class="header-right">
+            <button class="btn header-button" id="settingsButton">
+                <span class="header-label">Settings</span>
+                <i class="material-icons" id="settingsIcon">settings</i>
             </button>
         </div>
     </header>
 
-    <div class="mainBody" id="schoolManager">
-        <div class="orarioScolastico">
-            <div class="titoloOrario">
-                <h1 class="inner">Orario settimanale</h1>
-                <button class="innerButton" id="newScheduleButton">
-                    <i class="material-icons" id="newSchedule">edit_calendar</i>
-                    <p>Modifica orario</p>
+    <main class="school">
+        <section class="card schedule-card">
+            <div class="card-header">
+                <h2 class="card-title">Orario settimanale</h2>
+                <button class="btn btn-small" id="newScheduleButton">
+                    <i class="material-icons" aria-hidden="true">edit_calendar</i>
+                    <span>Modifica orario</span>
                 </button>
             </div>
-            <table class="tabellaOrario" id="tabellaOrarioMain">
-                <tr class="tabellaOrario">
-                    <th class="giorno"></th>
-                    <th class="giorno">Lunedì</th>
-                    <th class="giorno">Martedì</th>
-                    <th class="giorno">Mercoledì</th>
-                    <th class="giorno">Giovedì</th>
-                    <th class="giorno">Venerdì</th>
-                    <th class="giorno">Sabato</th>
-                </tr>
-                <tr>
-                    <th>7:50-8:50</th>
-                    <td></td> <td></td> <td></td> <td></td> <td></td> <td></td>
-                </tr>
-                <tr>
-                    <th>8:50-9:50</th>
-                    <td></td> <td></td> <td></td> <td></td> <td></td> <td></td>
-                </tr>
-                <tr>
-                    <th>9:50-10:40</th>
-                    <td></td> <td></td> <td></td> <td></td> <td></td> <td></td>
-                </tr>
-                <tr>
-                    <th>10:55-11:50</th>
-                    <td></td> <td></td> <td></td> <td></td> <td></td> <td></td>
-                </tr>
-                <tr>
-                    <th>11:50-12:50</th>
-                    <td></td> <td></td> <td></td> <td></td> <td></td> <td></td>
-                </tr>
-                <tr>
-                    <th>12:50-13:50</th>
-                    <td></td> <td></td> <td></td> <td></td> <td></td> <td></td>
-                </tr>
-            </table>
+            
+            <div class="table-wrapper">
+                <table class="schedule-table" id="tabellaOrarioMain">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Lunedì</th>
+                            <th>Martedì</th>
+                            <th>Mercoledì</th>
+                            <th>Giovedì</th>
+                            <th>Venerdì</th>
+                            <th>Sabato</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>7:50-8:50</th>
+                            <td></td> <td></td> <td></td> <td></td> <td></td> <td></td>
+                        </tr>
+                        <tr>
+                            <th>8:50-9:50</th>
+                            <td></td> <td></td> <td></td> <td></td> <td></td> <td></td>
+                        </tr>
+                        <tr>
+                            <th>9:50-10:40</th>
+                            <td></td> <td></td> <td></td> <td></td> <td></td> <td></td>
+                        </tr>
+                        <tr>
+                            <th>10:55-11:50</th>
+                            <td></td> <td></td> <td></td> <td></td> <td></td> <td></td>
+                        </tr>
+                        <tr>
+                            <th>11:50-12:50</th>
+                            <td></td> <td></td> <td></td> <td></td> <td></td> <td></td>
+                        </tr>
+                        <tr>
+                            <th>12:50-13:50</th>
+                            <td></td> <td></td> <td></td> <td></td> <td></td> <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
             <div class="overlay hidden" id="schedule-overlay">
                 <div class="popup">
-                    <h1 class="inner">Modifica l'orario settimanale</h1>
+                    <h2 class="card-title">Modifica l'orario settimanale</h2>
                     <form id="change-schedule-form">
-                        <div id="formRows"></div>
-                        <div class="popupButtons">
-                            <button class="innerButton" id="saveSchedule">Salva</button>
-                            <button type="button" class="innerButton" id="cancelSchedule">Annulla</button>
+                        <div class="schedule-form" id="formRows"></div>
+                        <div class="popup-buttons">
+                            <button class="btn" id="saveSchedule">Salva</button>
+                            <button type="button" class="btn" id="cancelSchedule">Annulla</button>
                         </div>
                     </form>
                 </div>
             </div>
-        </div>
-        <div class="countdown">
-            <h1 class="inner">Countdown</h1>
-            <div class="graficoInfo">
-                <canvas id="pieChart" width="300" height="300"></canvas>
-                <div class="tooltipInfo" id="percentRemaining"></div>
-                <div id="info"></div>
+        </section>
+
+        <section class="card countdown-card">
+            <h2 class="card-title">Countdown</h2>
+            <div class="chart-area">
+                <canvas class="chart-canvas" id="pieChart" width="300" height="300"></canvas>
+                <div class="chart-tooltip" id="percentRemaining"></div>
+                <div class="chart-details" id="info"></div>
             </div>
-        </div>
-        <div class="verifiche">
-            <div class="titoloVerifiche">
-                <button class="innerButton" id="removeOldTestsButton">
-                    <i class="material-icons" id="removeOldTestsIcon">remove</i>
-                    <p>Elimina vecchie</p>
+        </section>
+
+        <section class="card tests-card">
+            <div class="card-header">
+                <button class="btn btn-small" id="removeOldTestsButton">
+                    <i class="material-icons" aria-hidden="true">remove</i>
+                    <span>Elimina vecchie</span>
                 </button>
-                <h1 class="inner">Verifiche future</h1>
-                <button class="innerButton" id="newTestButton">
-                    <i class="material-icons" id="newTestIcon">add</i>
-                    <p>Nuova verifica</p>
+                <h2 class="card-title">Verifiche future</h2>
+                <button class="btn btn-small" id="newTestButton">
+                    <i class="material-icons" aria-hidden="true">add</i>
+                    <span>Nuova verifica</span>
                 </button>
             </div>
-            <div class="verificheProgrammate">
-                <div class="testList" id="testList"></div>
-            </div>
+            
+            <div class="test-list" id="testList"></div>
+
             <div class="overlay hidden" id="popup-overlay">
-                <div class="popup" id="newTest">
-                    <h1 class="inner">Aggiungi una nuova verifica</h1>
+                <div class="popup">
+                    <h2 class="card-title">Aggiungi una nuova verifica</h2>
                     <form id="add-test-form">
-                        <div class="testInputs">
-                            <label class="testLabel">
+                        <div class="test-inputs">
+                            <label class="test-label">
                                     Data:
                                     <input type="date" id="testDate">
                             </label>
-                            <label class="testLabel">
+                            <label class="test-label">
                                 Materia:
                                 <select id="testSubject">
-                                    <option value="null">Scegli un'opzione</option>
-                                    <option value="italiano">Italiano</option>
-                                    <option value="storia">Storia</option>
-                                    <option value="inglese">Inglese</option>
-                                    <option value="matematica">Matematica</option>
-                                    <option value="informatica">Informatica</option>
-                                    <option value="telecomunicazioni">Telecomunicazioni</option>
-                                    <option value="tpsi">TPSI</option>
-                                    <option value="sistemi">Sistemi e Reti</option>
-                                    <option value="motoria">Motoria</option>
-                                    <option value="religione">Religione</option>
-                                </select>
+                                <option value="null">Scegli un'opzione</option>
+                                <option value="italiano">Italiano</option>
+                                <option value="storia">Storia</option>
+                                <option value="inglese">Inglese</option>
+                                <option value="matematica">Matematica</option>
+                                <option value="informatica">Informatica</option>
+                                <option value="telecomunicazioni">Telecomunicazioni</option>
+                                <option value="tpsi">TPSI</option>
+                                <option value="sistemi">Sistemi e Reti</option>
+                                <option value="motoria">Motoria</option>
+                                <option value="religione">Religione</option>
+                            </select>
                             </label>
-                            <label class="testLabel">
+                            <label class="test-label">
                                 Interrogazione
                                 <input type="checkbox" id="interrogazione">
                             </label>
                         </div>
-                        <div class="popupButtons">
-                            <button class="innerButton" id="saveTest">Salva</button>
-                            <button type="reset" class="innerButton" id="cancelTest">Annulla</button>
+                        <div class="popup-buttons">
+                            <button class="btn" id="saveTest">Salva</button>
+                            <button type="reset" class="btn" id="cancelTest">Annulla</button>
                         </div>
                     </form>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
+    </main>
+
     <footer>
         <span>Copyright © 2025-2026 Stefano Carletti -- MIT license</span>
     </footer>

@@ -5,101 +5,105 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Login</title>
    <link rel="icon" href="./assets/img/favicon.ico">
-   <link rel="stylesheet" href="./styles/style.css">
+   <link rel="stylesheet" href="./styles/vipArea.css">
    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
 <body>
-   <header class="flex-container">
-
-      <div class="left">
-         <button class="headerButton" id="settingsButton" >
-            <i class="material-icons" id="homeIcon">arrow_back</i>
-            <p class="headerParagraph">Annulla</p>
-         </button>
-      </div>
+   <header>
+        <div class="header-left">
+            <button class="btn header-button" id="homeButton">
+                <i class="material-icons" id="homeIcon">arrow_back</i>
+                <span class="header-label">Annulla</span>
+            </button>
+        </div>
         
-      <div class="center">
-         <h1 class="title">Login</h1>
-      </div>
+        <div class="">
+            <h1 class="header-title">login</h1>
+        </div>
         
-      <div class="right">
-         <button class="headerButton" id="blank">
-            <i class="material-icons" id="blank">arrow_back</i>
-            <p class="headerParagraph" id="blank">Annulla</p>
-         </button>
-      </div>
-   </header>
+        <div class="header-right hidden">
+            <button class="btn header-button" id="settingsButton">
+                <span class="header-label">Annulla</span>
+                <i class="material-icons" id="settingsIcon">arrow_back</i>
+            </button>
+        </div>
+    </header>
 
-   <div class="mainBody" id="login">
-      <form class="loginForm">
-         <input type="text" name="user_email" placeholder="Username o E-Mail" class="loginInput" required>
-         <input type="password" name="user_password" placeholder="Password" class="loginInput" required>
-         <div class="loginConfirm">
-            <a onclick="document.getElementById('passwordResetPT1')?.classList.remove('hidden')" class="loginInput" id="forgotPassword" href="#">Password dimenticata?</a>
-            <button type="submit" class="innerButton">
+   <main class="auth">
+      <form class="loginForm card auth-form">
+         <h2 class="card-title">Accedi</h2>
+         <input type="text" name="user_email" placeholder="Username o E-Mail" required>
+         <input type="password" name="user_password" placeholder="Password" required>
+         <div class="auth-actions">
+            <a onclick="document.getElementById('passwordResetPT1')?.classList.remove('hidden')" class="forgot-password" id="forgotPassword" href="#">Password dimenticata?</a>
+            <button type="submit" class="btn btn-small">
                <i class="material-icons" id="loginIcon">login</i>
-               <p class="innerParagraph" >Effettua l'accesso</p>
+               <span class="innerParagraph" >Effettua l'accesso</span>
             </button>
          </div>
       </form>
-      <hr>
-      <form class="registerForm">
-         <h2>Non hai un'account? Crealo ora!</h2>
-         <input type="text" name="user_new_name" placeholder="Nuovo username (obbligatorio)" class="registerInput" required>
-         <input type="text" name="user_new_email" placeholder="Nuova E-Mail (opzionale)" class="registerInput">
-         <input type="password" name="user_new_password" placeholder="Nuova Password" class="registerInput" required>
-         <input type="password" name="user_confirm_password" placeholder="Conferma Password" class="registerInput" required>
-         <div class="registerConfirm">
-            <button type="submit" class="innerButton">
-               <i class="material-icons" id="loginIcon">login</i>
-               <p class="innerParagraph">Crea l'account</p>
+
+      <hr class="auth-divider">
+      
+      <form class="registerForm card auth-form">
+         <h2 class="card-title">Non hai un'account? Crealo ora!</h2>
+         <input type="text" name="user_new_name" placeholder="Nuovo username (obbligatorio)" required>
+         <input type="text" name="user_new_email" placeholder="Nuova E-Mail (opzionale)">
+         <input type="password" name="user_new_password" placeholder="Nuova Password" required>
+         <input type="password" name="user_confirm_password" placeholder="Conferma Password" required>
+         <div class="auth-actions">
+            <button type="submit" class="btn btn-small">
+               <i class="material-icons" aria-hidden="true">person_add</i>
+               <span>Crea l'account</span>
             </button>
          </div>
       </form>
-   </div>
+   </main>
 
    <div class="overlay hidden" id="passwordResetPT1">
       <div class="popup">
-         <h1 class="inner">Recupero della password</h1>
-         <form id="reset-password-form-1" class="reset-password-form-1">
-
-            <div class="innerFormSection">
-               <h3>Inserisci la mail legata al tuo account:</h3>
+         <h2 class="card-title">Recupero della password</h2>
+         <form id="reset-password-form-1">
+            <label class="form-field">
+               Inserisci la mail legata al tuo account:
                <input type="text" id="resetPasswordEmail" name="resetPasswordEmail" required>
+            </label>
+            <div class="popup-buttons">
+               <button class="btn" id="passwordResetSendCode" type="submit">Invia codice</button>
+               <button class="btn" id="passwordResetCancelOperation-1" type="reset" >Annulla operazione</button>
             </div>
-            <div class="popupButtons">
-               <button class="innerButton" id="passwordResetSendCode"          type="submit">Invia codice</button>
-               <button class="innerButton" id="passwordResetCancelOperation-1" type="reset" >Annulla operazione</button>
-            </div>
-            <br>
-            <h4>Non hai collegato una mail? Ti perdono, contatta direttamente l'Amministratore:</h4>
-            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Risponderà il prima possibile!</a>
+            <p class="popup-note">
+               Non hai collegato una mail? Ti perdono, contatta direttamente l'Amministratore:
+               <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Risponderà il prima possibile!</a>
+            </p>
          </form>
       </div>
    </div>
-   <div class="overlay hidden" id="passwordResetPT2">
-      <div class="popup">
-         <h1 class="inner">Abbiamo inviato la Mail</h1>
-         <form id="reset-password-form-2" class="reset-password-form-2">
 
-            <div class="innerFormSection">
-               <h3>Inserisci il codice:</h3>
+   <div class="overlay" id="passwordResetPT2">
+      <div class="popup">
+         <h2 class="card-title">Abbiamo inviato la Mail</h2>
+         <form id="reset-password-form-2">
+            <label class="form-field">
+               Inserisci il codice:
                <input type="number" id="resetPasswordVerifyCode" name="resetPasswordVerifyCode" required>
-            </div>
-            <div class="innerFormSection">
-               <h3>Inserisci la tua nuova password:</h3>
+            </label>
+            <label class="form-field">
+               Inserisci la tua nuova password:
                <input type="password" id="resetPasswordNewPassword" name="resetPasswordNewPassword" required>
-            </div>
-            <div class="popupButtons">
-               <button class="innerButton" id="passwordResetVerifyCode"        type="submit">Reimposta password</button>
-               <button class="innerButton" id="passwordResetCancelOperation-2" type="reset" >Annulla operazione</button>
+            </label>
+            <div class="popup-buttons">
+               <button class="btn" id="passwordResetVerifyCode"        type="submit">Reimposta password</button>
+               <button class="btn" id="passwordResetCancelOperation-2" type="reset" >Annulla operazione</button>
             </div>
          </form>
       </div>
    </div>
+   
    <footer>
       <span>Copyright © 2025-2026 Stefano Carletti -- MIT license</span>
    </footer>
+
    <script src="./scripts/auth.js"></script>
    <script src="./scripts/script.js"></script>
    <script>

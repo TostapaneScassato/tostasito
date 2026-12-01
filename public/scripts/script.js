@@ -36,8 +36,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function toggleTheme(){
-        document.body.classList.toggle("light");
-        const tema = document.body.classList.contains("light") ? "light" : "dark";
+        document.documentElement.classList.toggle("light");
+        const tema = document.documentElement.classList.contains("light") ? "light" : "dark";
         if (typeof saveSettings === "function") saveSettings({ tema });
         else localStorage.setItem("tema", tema);
         updateThemeIcon();
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.clearRect(0,0,canvas.width,canvas.height);
         const centerX = canvas.width/2;
         const centerY = canvas.height/2;
-        const radius = 150;
+        const radius = canvas.width/2;
         
         // parte passata
         ctx.beginPath();
@@ -338,18 +338,19 @@ document.addEventListener("DOMContentLoaded", () => {
         verifiche.forEach((v, index) => {
             const tipo = v.interrogazione ? "un'interrogazione" : "una verifica";
             const div = document.createElement("div");
-            div.className = "testItem";
+            div.className = "test-item";
 
             const info = document.createElement("span");
             info.textContent = `Il ${v.data} hai ${tipo} di ${v.materia}`;
 
             const deleteBtn = document.createElement("button");
-            deleteBtn.className = "deleteTest";
+            deleteBtn.className = "delete-test-button";
+            deleteBtn.setAttribute("aria-label", "Elimina verifica")
             
             const icon = document.createElement("i");
             icon.className = "material-icons";
-            icon.id = "deleteTest";
             icon.textContent = "delete";
+            icon.setAttribute("aria-hidden", "true");
             deleteBtn.appendChild(icon);
 
             deleteBtn.addEventListener("click", () => {
@@ -440,7 +441,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 tableRow.cells[column].textContent = orario[id] || "";
         }
         
-        document.querySelectorAll(".scheduleSelect").forEach(select => {
+        document.querySelectorAll(".schedule-select").forEach(select => {
             if (orario[select.id] !== undefined) select.value = orario[select.id];
         });
     }
@@ -454,14 +455,11 @@ document.addEventListener("DOMContentLoaded", () => {
         
         ore.forEach((r) => {
             const rowDiv = document.createElement("div");
-            rowDiv.className = "row";
-            rowDiv.style.display = "flex";
-            rowDiv.style.gap     = "5px"
-            rowDiv.style.height  = "40px";
+            rowDiv.className = "form-row";
 
             giorni.forEach((g, c) => {
                 const select = document.createElement("select");
-                select.classList.add("scheduleSelect");
+                select.classList.add("schedule-select");
                 select.id = `subject-${r}.${c+1}`;
                 select.style.flex = "1";
 
@@ -499,7 +497,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function salvaOrario() {
-        const scheduleSelects = scheduleFormDiv.querySelectorAll(".scheduleSelect");
+        const scheduleSelects = scheduleFormDiv.querySelectorAll(".schedule-select");
         orario = {};
         scheduleSelects.forEach(sel => orario[sel.id] = sel.value);
         

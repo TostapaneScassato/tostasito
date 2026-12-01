@@ -2,83 +2,56 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tostasito</title>
     <link rel="icon" href="./assets/img/favicon.ico">
-    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./styles/hiddenPages.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
 <body>
-    <header class="flex-container">
-
-        <div class="left">
-            <button class="headerButton" id="homeButton">
+    <header>
+        <div class="header-left">
+            <button class="btn header-button" id="homeButton">
                 <i class="material-icons" id="homeIcon">home</i>
-                <p class="headerParagraph">Home</p>
+                <span class="header-label">Home</span>
             </button>
         </div>
         
-        <div class="center">
-            <h1 class="title" id="doubleLine">Pagine Nascoste</h1>
-            <h2 class="subtitle">In questo sito sono presenti numerose pagine "nascoste", questa è una lista completa di esse:</h2>
+        <div class="">
+            <h1 class="header-title">pagine nascoste</h1>
         </div>
         
-        <div class="right">
-            <button class="headerButton" id="blank">
-                <p class="headerParagraph" id="blank">Settings</p>
-                <i class="material-icons" id="blank">settings</i>
+        <div class="header-right">
+            <button class="btn header-button" id="settingsButton">
+                <span class="header-label">Settings</span>
+                <i class="material-icons" id="settingsIcon">settings</i>
             </button>
         </div>
-
     </header>
 
-    <div class="mainBody">
-        <div class="flexRowBreak"></div>
+    <main class="hidden-pages">
+        <div class="link-group">
+            <a href="/errors/400" class="btn page-link">Errore 400</a>
+            <a href="/errors/403" class="btn page-link">Errore 403</a>
+            <a href="/errors/404" class="btn page-link">Errore 404</a>
+            <a href="/errors/405" class="btn page-link">Errore 405</a>
+            <a href="/errors/5xx" class="btn page-link">Errori 5xx</a>
+        </div>
 
-        <button class="minorButton" id="hp_error400">
-            <p class="mainParagraph">Errore 400</p>
-        </button>
-        <button class="minorButton" id="hp_error403">
-            <p class="mainParagraph">Errore 403</p>
-        </button>
-        <button class="minorButton" id="hp_error404">
-            <p class="mainParagraph">Errore 404</p>
-        </button>
-        <button class="minorButton" id="hp_error405">
-            <p class="mainParagraph">Errore 405</p>
-        </button>
+        <div class="link-group">
+            <a class="btn page-link" href="/maintenance">Manutenzione</a>
+            <a class="btn page-link" href="/workInProgress">Work in Progress</a>
+            <a class="btn page-link" href="/errors/emergency">Emergency</a>
+        </div>
 
-        <button class="minorButton" id="hp_error5xx">
-            <p class="mainParagraph">Errore 500</p>
-        </button>
+        <div class="link-group">
+            <a class="btn page-link" href="/styles/style.css">style.css</a>
+            <a class="btn page-link" href="/scripts/script.js">script.js</a>
+            <a class="btn page-link" href="/robots.txt">robots.txt</a>
+            <a class="btn page-link" href="/licese">license</a>
+        </div>
+    </main>
 
-        <div class="flexRowBreak"></div>
-        
-        <button class="minorButton" id="hp_maintenance">
-            <p class="mainParagraph">Manutenzione</p>
-        </button>
-        <button class="minorButton" id="hp_workInProgress">
-            <p class="mainParagraph">Work in Progress</p>
-        </button>
-        <button class="minorButton" id="hp_emergency">
-            <p class="mainParagraph">Emergency</p>
-        </button>
-
-        <div class="flexRowBreak"></div>
-
-        <button class="minorButton" id="hp_stylecss">
-            <p class="mainParagraph">style.css</p>
-        </button>
-        <button class="minorButton" id="hp_scriptjs">
-            <p class="mainParagraph">script.js</p>
-        </button>
-        <button class="minorButton" id="hp_robotstxt">
-            <p class="mainParagraph">robots.txt</p>
-        </button>
-        <button class="minorButton" id="hp_license">
-            <p class="mainParagraph">license</p>
-        </button>
-
-    </div>
     <footer>
         <span>Copyright © 2025-2026 Stefano Carletti -- MIT license</span>
     </footer>

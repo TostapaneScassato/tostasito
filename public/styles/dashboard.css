@@ -1,0 +1,48 @@
+@import url(style.css);
+
+/* - - - - - layout - - - - - */
+.dashboard {
+   display: grid;
+   align-content: start;
+   width: min(100%, 45rem);
+   margin-inline: auto;
+   padding: var(--space-4) var(--space-3);
+}
+
+/* - - - - - account info - - - - - */
+.account-info {
+   text-align: center;
+}
+
+.account-line {
+   margin: 0;
+   font-size: var(--fs-m);
+}
+
+.vip-message {
+   font-size: var(--fs-m);
+   font-weight: bold;
+}
+
+.account-line:empty,
+.vip-message:empty {
+   display: none;
+}
+
+.account-actions {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: var(--space-3);
+   margin-top: var(--space-2);
+}
+
+/* - - - - - media query - - - - - */
+/* tablets */
+@media (min-width: 600px) {
+
+}
+
+/* desktops */
+@media (min-width: 1000px) {
+}

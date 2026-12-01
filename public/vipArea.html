@@ -5,43 +5,40 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Very Important Person</title>
    <link rel="icon" href="./assets/img/favicon.ico">
-   <link rel="stylesheet" href="./styles/style.css">
+   <link rel="stylesheet" href="./styles/vipArea.css">
    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
    <style>
-      header, .mainBody {
+      header, main {
          opacity: 0;
       }
    </style>
 </head>
 <body>
-   <header class="flex-container">
+   <header>
+      <div class="header-left">
+      <button class="btn header-button" id="homeButton">
+         <i class="material-icons" id="homeIcon">home</i>
+         <span class="header-label">Home</span>
+      </button>
+      </div>
 
-      <div class="left">
-         <button class="headerButton" id="homeButton" >
-            <i class="material-icons" id="homeIcon">home</i>
-            <p class="headerParagraph">Home</p>
-         </button>
-      </div>
-        
-      <div class="center">
-         <h1 class="title" style="color: gold;">Area VIP</h1>
-      </div>
-        
-      <div class="right">
-         <button class="headerButton" id="blank">
-            <i class="material-icons" id="blank">home</i>
-            <p class="headerParagraph" id="blank">home</p>
+      <h1 class="header-title vip-title">Area VIP</h1>
+
+      <div class="header-right hidden">
+         <button class="btn header-button" id="settingsButton">
+            <span class="header-label">Annulla</span>
+            <i class="material-icons" id="settingsIcon">arrow_back</i>
          </button>
       </div>
    </header>
 
-   <div class="mainBody">
-      <div class="vipAreaMain">
-         <h2 class="subtitle">Carə VIP, anche se qui non c'è nulla, sappi che occupi un posto molto speciale nel mio cuore <3</h2>
-      </div>
-   </div>
-   
+   <main class="vip-area">
+      <section class="card">
+         <p class="vip-note">Carə VIP, anche se qui non c'è nulla, sappi che occupi un posto molto speciale nel mio cuore <3</p>
+      </section>
+   </main>
+
    <footer>
       <span>Copyright © 2025-2026 Stefano Carletti -- MIT license</span>
    </footer>
@@ -49,19 +46,19 @@
    <script src="./scripts/auth.js"></script>
    <script>
       fetch("/api/me").then(r => r.json()).then(data => {
-         var vip = data.vip;
+      var vip = data.vip;
 
-         if (!vip) {
-            console.log("Non vip");
-            alert("You must be a VIP to access this area!");
-            window.location.href = "/home";
-         }
+      if (!vip) {
+         console.log("Non vip");
+         alert("You must be a VIP to access this area!");
+         window.location.href = "/home";
+      }
 
-         const header = document.getElementsByTagName("header")[0];
-         const mainBody = document.getElementsByClassName("mainBody")[0];
+      const header = document.getElementsByTagName("header")[0];
+      const mainBody = document.getElementsByTagName("main")[0];
 
-         if (header) header.style.opacity = '1';
-         if (mainBody) mainBody.style.opacity = '1';
+      if (header) header.style.opacity = '1';
+      if (mainBody) mainBody.style.opacity = '1';
       });
    </script>
 </body>

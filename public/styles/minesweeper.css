@@ -1,0 +1,108 @@
+@import url(style.css);
+
+/* - - - - - layout - - - - - */
+.minesweeper {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: var(--space-4);
+   padding: var(--space-3);
+}
+
+/* - - - - - board - - - - - */
+.ms-board {
+   width: 100%;
+   max-height: 70dvh;
+   overflow: auto;
+   border: var(--border-thick) solid var(--ms-board-border);
+   border-radius: var(--radius-s);
+}
+
+.ms-playground {
+   --ms-cols: 30;
+   --ms-cell-min: 1.75rem;
+   --ms-gap: 1px;
+
+   display: grid;
+   gap: var(--ms-gap);
+   width: max(100%, var(--ms-cols) * var(--ms-cell-min));
+   aspect-ratio: 1;
+   background-color: var(--ms-cell-border);
+   container-type: inline-size;
+   user-select: none;
+}
+
+/* - - - - - cells - - - - - */
+.ms-cell {
+   --ms-cell-size: calc((100cqi - (var(--ms-cols) - 1) * var(--ms-gap)) / var(--ms-cols));
+
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   min-width: 0;
+   min-height: 0;
+   overflow: hidden;
+
+   background: radial-gradient(var(--ms-cell-light), var(--ms-cell-bg));
+   font-size: calc(var(--ms-cell-size)* 0.5);
+   line-height: 1;
+   cursor: pointer;
+   touch-action: manipulation;
+}
+.ms-cell:hover {
+   filter: brightness(1.15);
+}
+
+.ms-cell:not(:has(i)) {
+   background: var(--ms-cell-revealed-bg);
+   cursor: default;
+}
+.ms-cell:not(:has(i)):hover {
+   filter: none;
+}
+
+.ms-cell i {
+   font-size: 1.3rem !important;
+}
+
+/* - - - - - options - - - - - */
+.ms-options {
+   width: 100%;
+   max-width: 24rem;
+   font-size: var(--fs-m);
+}
+
+.ms-options input[type="range"] {
+   width: 100%;
+   accent-color: var(--text-strong);
+}
+
+/* - - - - - media query - - - - - */
+/* tablets */
+@media (min-width: 600px) {
+
+}
+
+/* desktops */
+@media (min-width: 1000px) {
+   .minesweeper {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: center;
+   }
+
+   .ms-board {
+      width: min(100%, 80dvh);
+      max-height: none;
+      overflow: visible;
+   }
+
+   .ms-playground {
+      width: 100%;
+      --ms-gap: 2px;
+   }
+
+   .ms-options {
+      flex: 0 0 22rem;
+   }
+}
