@@ -87,7 +87,7 @@ if (loginForm) {
             return;
          }
 
-         window.location.href = "/";
+         window.location.href = "/home";
       } catch (err) {
          console.error(err);
          alert("Network error");
@@ -130,7 +130,7 @@ if (registerForm) {
             return;
          }
 
-         window.location.href = "/";
+         window.location.href = "/home";
       } catch (err) {
          console.error(err);
          alert("Network error");
