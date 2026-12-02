@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light");
+    </script>
     <title>Impostazioni</title>
     <link rel="icon" href="./assets/img/favicon.ico">
     <link rel="stylesheet" href="./styles/settings.css">
@@ -31,8 +34,8 @@
 
     <main class="settings">
         <button class="btn settings-item" id="theme-toggle">
-            <i class="material-icons" aria-hidden="true">bed</i>
-            <p class="mainParagraph">Modalità Scura</p>
+            <i class="material-icons" aria-hidden="true">bedtime</i>
+            <span class="theme-label">Modalità Scura</span>
         </button>
         <a class="btn settings-item" href="/dashboard">
             <i class="material-icons">bed</i>

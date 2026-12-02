@@ -1,10 +1,20 @@
+const sessionPromise = fetch("/api/me")
+   .then(r => r.json())
+   .catch(() => ({ logged_in: false }));
+
 async function loadSettings() {
+   const session = await sessionPromise;
+   if (!session.logged_in) return null;
+   
    const res = await fetch("/api/settings");
    if (!res.ok) return null;
    return await res.json();
 }
 
 async function saveSettings(obj) {
+   const session = await sessionPromise;
+   if (!session.logged_in) return null;
+
    await fetch("/api/settings", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
@@ -12,48 +22,44 @@ async function saveSettings(obj) {
    });
 }
 
-let isLoggedIn = false;
+const THEME_STORAGE_KEY = "theme";
 
-fetch("/api/me")
-   .then(r => r.json())
-   .then(data => {
-      isLoggedIn = data.logged_in;
-   });
+function getCurrentTheme() {
+   return document.documentElement.classList.contains("light")? "light" : "dark";
+}
 
-document.addEventListener("DOMContentLoaded", () => {
-
-   function updateThemeIcon(){
-      const icon = document.querySelector("#theme-toggle i.material-icons");
-      const paragraph = document.querySelector("#theme-toggle p.mainParagraph");
-      if (!icon) return;
-      if (document.body.classList.contains("light")) {
-         icon.textContent = "sunny"; // sole
-         paragraph.textContent = "Tema chiaro";
-      } else {
-         icon.textContent = "bedtime"; // luna
-         paragraph.textContent = "Tema scuro";
-      }
+function updateThemeButton(){
+   const icon  = document.querySelector("#theme-toggle .material-icons");
+   const label = document.querySelector("#theme-toggle .theme-label");
+   
+   if (!icon || !label) return;
+   
+   if (getCurrentTheme() === "dark") {
+      icon.textContent = "bedtime";
+      label.textContent = "Tema Scuro";
+   } else {
+      icon.textContent = "sunny";
+      label.textContent = "Tema Chiaro";
    }
+}
 
-   function toggleTheme(){
-      document.documentElement.classList.toggle("light");
-      const tema = document.documentElement.classList.contains("light") ? "light" : "dark";
-      if (typeof saveSettings === "function") saveSettings({ tema });
-      else localStorage.setItem("tema", tema);
-      updateThemeIcon();
-   }
+function applyTheme(theme) {
+   document.documentElement.classList.toggle("light", theme === "light");
+   localStorage.setItem(THEME_STORAGE_KEY, theme);
+   updateThemeButton();
+}
 
-   if (typeof loadSettings === "function") {
-   loadSettings().then(settings => {
-      if (settings?.tema === "light") document.body.classList.add("light");
-   }).catch(() => {
-      if (localStorage.getItem("tema") === "light") document.body.classList.add("light");
-   });
-   } else if (localStorage.getItem("tema") === "light") {
-      document.body.classList.add("light");
-   }
-   updateThemeIcon();
+function toggleTheme(){
+   const newTheme = getCurrentTheme() === "dark" ? "light" : "dark";
+   applyTheme(newTheme);
+   saveSettings({tema: newTheme}).catch(() => {});
+}
 
-   document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
-});
+updateThemeButton();
 
+loadSettings().then(settings => {
+   if (settings?.tema) applyTheme(settings.tema);
+})
+.catch(() => {});
+
+document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
