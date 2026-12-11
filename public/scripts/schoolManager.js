@@ -177,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
    }
 
    if (vecchieBtn) vecchieBtn.addEventListener("click", () => {
-      const oggi = new Date().toISOString().split("T")[0];
+      const oggi = toLocalISODate();
       
       verifiche = verifiche.filter(test => test.data >= oggi);
 
