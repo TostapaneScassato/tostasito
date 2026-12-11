@@ -308,10 +308,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             rowDiv.appendChild(select);
-            select.addEventListener("change", () => {
-               orario[select.id] = select.value;
-               saveSettings({ orario: JSON.stringify(orario) });
-            });
          });
 
          scheduleFormDiv.appendChild(rowDiv);
@@ -344,7 +340,6 @@ document.addEventListener("DOMContentLoaded", () => {
    document.getElementById("cancelSchedule")?.addEventListener("click", e => {
       e.preventDefault();
       scheduleOverlay.classList.add("hidden");
-      caricaOrario();
    });
 
    loadSettings()
