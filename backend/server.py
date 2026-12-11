@@ -185,14 +185,14 @@ def get_settigs():
    settings = {row["key"]: row["value"] for row in rows}
 
    defaults = {
-      "tema": "dark",
-      "verifiche": "[]",
-      "orario": '{"subject-1.1":"","subject-1.2":"","subject-1.3":"","subject-1.4":"","subject-1.5":"","subject-1.6":"",'
-                 '"subject-2.1":"","subject-2.2":"","subject-2.3":"","subject-2.4":"","subject-2.5":"","subject-2.6":"",'
-                 '"subject-3.1":"","subject-3.2":"","subject-3.3":"","subject-3.4":"","subject-3.5":"","subject-3.6":"",'
-                 '"subject-4.1":"","subject-4.2":"","subject-4.3":"","subject-4.4":"","subject-4.5":"","subject-4.6":"",'
-                 '"subject-5.1":"","subject-5.2":"","subject-5.3":"","subject-5.4":"","subject-5.5":"","subject-5.6":"",'
-                 '"subject-6.1":"","subject-6.2":"","subject-6.3":"","subject-6.4":"","subject-6.5":"","subject-6.6":""}'
+      "theme": "dark",
+      "tests": "[]",
+      "schedule": '{"subject-1.1":"","subject-1.2":"","subject-1.3":"","subject-1.4":"","subject-1.5":"","subject-1.6":"",'
+                   '"subject-2.1":"","subject-2.2":"","subject-2.3":"","subject-2.4":"","subject-2.5":"","subject-2.6":"",'
+                   '"subject-3.1":"","subject-3.2":"","subject-3.3":"","subject-3.4":"","subject-3.5":"","subject-3.6":"",'
+                   '"subject-4.1":"","subject-4.2":"","subject-4.3":"","subject-4.4":"","subject-4.5":"","subject-4.6":"",'
+                   '"subject-5.1":"","subject-5.2":"","subject-5.3":"","subject-5.4":"","subject-5.5":"","subject-5.6":"",'
+                   '"subject-6.1":"","subject-6.2":"","subject-6.3":"","subject-6.4":"","subject-6.5":"","subject-6.6":""}'
    }
    for k, v in defaults.items():
       if k not in settings:
@@ -206,7 +206,7 @@ def update_settings():
       return jsonify(error="Devi prima fare l'accesso"), 401
    
    data = request.json
-   allowed_keys = ["tema", "verifiche", "orario"]
+   allowed_keys = ["theme", "tests", "schedule"]
 
    conn = get_db()
    cur = conn.cursor()
