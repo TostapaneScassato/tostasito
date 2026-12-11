@@ -76,18 +76,21 @@
 
 :root.light{
    color-scheme: light;
-   --bg:                 #add8e6;
-   --header-bg:          #7fffd4;
-   --header-border:      #008b8b;
-   --text:               #000000;
-   --text-strong:        #0000ff;
-   --text-strong-hover:  #00008b;
-   --table-header-bg:    #b6eafd;
-   --row-alt-bg:         #cacaca;
-   --card-bg:            #f5f5f5;
-   --button-hover:       #d3d3d3;
-   --pie-bg:             #008000;
-   --vip:                #b8860b;
+   --bg:                 #dbe8f9;
+   --header-bg:          #bcd4f0;
+   --header-border:      #6f93c4;
+   --text:               #1a2238;
+   --text-strong:        #1f5fbf;
+   --text-strong-hover:  #134a9c;
+   --table-header-bg:    #c9dcf3;
+   --row-alt-bg:         #e8f0fb;
+   --card-bg:            #f7faff;
+   --button-hover:       #e1ecfa;
+   --pie-bg:             #388e3c;
+   --danger:             #c62828;
+   --vip:                #946c00;
+
+   --shadow:               2px 2px 2px rgba(0, 0, 0, 0.2);
 }
 
 /* - - - - - default values - - - - - */

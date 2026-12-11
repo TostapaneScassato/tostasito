@@ -23,10 +23,6 @@
    font-size: var(--fs-xl);
 }
 
-.settings-item p {
-   margin: 0;
-}
-
 /* - - - - - media query - - - - - */
 /* tablets */
 @media (min-width: 600px) {
