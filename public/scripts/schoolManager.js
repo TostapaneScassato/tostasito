@@ -179,14 +179,10 @@ document.addEventListener("DOMContentLoaded", () => {
    if (vecchieBtn) vecchieBtn.addEventListener("click", () => {
       const oggi = new Date().toISOString().split("T")[0];
       
-      verifiche.forEach((v, index) => {
+      verifiche = verifiche.filter(test => test.data >= oggi);
 
-         if (v.data < oggi) {
-               verifiche.splice(index, 1);
-               saveSettings({ verifiche: JSON.stringify(verifiche) });
-               aggiornaLista();
-         }
-      })  
+      saveSettings({ verifiche: JSON.stringify(verifiche) });
+      aggiornaLista();
    });
 
    function aggiornaLista() {
