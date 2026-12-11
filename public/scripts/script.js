@@ -66,9 +66,15 @@ function updateThemeButton(){
 }
 
 function applyTheme(theme) {
+   const previousTheme = getCurrentTheme();
+
    document.documentElement.classList.toggle("light", theme === "light");
    localStorage.setItem(THEME_STORAGE_KEY, theme);
    updateThemeButton();
+
+   if (theme !== previousTheme) {
+      document.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
+   }
 }
 
 function toggleTheme(){

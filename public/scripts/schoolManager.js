@@ -16,31 +16,37 @@ document.addEventListener("DOMContentLoaded", () => {
       let daysPassed = Math.floor((today - startDate) / (1000*60*60*24));
       //if(daysPassed < 0) daysPassed = 0;
       if(daysPassed > totalDays) daysPassed = totalDays;
-      
+
       // calcolo angoli in radianti
       const passedAngle = (daysPassed / totalDays) * 2 * Math.PI;
       
-      // disegno grafico a torta
-      ctx.clearRect(0,0,canvas.width,canvas.height);
-      const centerX = canvas.width/2;
-      const centerY = canvas.height/2;
-      const radius = canvas.width/2;
-      
-      // parte passata
-      ctx.beginPath();
-      ctx.moveTo(centerX, centerY);
-      ctx.arc(centerX, centerY, radius, 0 + rotation, passedAngle + rotation);
-      ctx.closePath();
-      ctx.fillStyle = "green"; // colore dei giorni passati
-      ctx.fill();
-      
-      // parte rimanente
-      ctx.beginPath();
-      ctx.moveTo(centerX, centerY);
-      ctx.arc(centerX, centerY, radius, passedAngle + rotation, 2*Math.PI + rotation);
-      ctx.closePath();
-      ctx.fillStyle = "#ddd"; // colore dei giorni futuri
-      ctx.fill();
+      const drawPieChart = () => {
+         const styles = getComputedStyle(document.documentElement);
+         const centerX = canvas.width / 2;
+         const centerY = canvas.height/ 2;
+         const radius = canvas.width  / 2;
+
+         ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+         // passed days
+         ctx.beginPath();
+         ctx.moveTo(centerX, centerY);
+         ctx.arc(centerX, centerY, radius, rotation, passedAngle + rotation);
+         ctx.closePath();
+         ctx.fillStyle = styles.getPropertyValue("--pie-passed").trim();
+         ctx.fill();
+
+         // remaining days
+         ctx.beginPath();
+         ctx.moveTo(centerX, centerY);
+         ctx.arc(centerX, centerY, radius, passedAngle + rotation, 2 * Math.PI + rotation);
+         ctx.closePath();
+         ctx.fillStyle = styles.getPropertyValue("--pie-remaining").trim();
+         ctx.fill();
+      }
+
+      drawPieChart();
+      document.addEventListener("themechange", drawPieChart);
       
       // festività
       const holidays = [

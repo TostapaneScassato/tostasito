@@ -27,6 +27,8 @@
    --card-bg:            #150e52;
    --button-hover:       #1d1e75;
    --pie-bg:             #006400;
+   --pie-passed:         #008000;
+   --pie-remaining:      #dddddd;
    --danger:             #ff0000;
    --vip:                #ffd700;
    --overlay-bg:         rgba(0,0,0,0.5);
@@ -87,6 +89,8 @@
    --card-bg:            #f7faff;
    --button-hover:       #e1ecfa;
    --pie-bg:             #388e3c;
+   --pie-passed:         #43a047;
+   --pie-remaining:      #ffffff;
    --danger:             #c62828;
    --vip:                #946c00;
 
