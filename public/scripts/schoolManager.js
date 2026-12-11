@@ -100,8 +100,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       let holidayText = "";
       if (nextHoliday) {
-         if (daysToHoliday == 1) holidayText = `<p style="text-align:center;"><b>Manca </b> ${daysToHoliday} <b> giorno </b><br> a${nextHoliday}</p>`;
-         else holidayText = `<p style="text-align:center;"><b>Mancano </b> ${daysToHoliday} <b> giorni </b><br> a${nextHoliday}</p>`;
+         if (daysToHoliday == 1) holidayText = `<p><b>Manca </b> ${daysToHoliday} <b> giorno </b><br> a${nextHoliday}</p>`;
+         else holidayText = `<p><b>Mancano </b> ${daysToHoliday} <b> giorni </b><br> a${nextHoliday}</p>`;
       } else {
          holidayText = `<p>E' estate!!</p>`;
       }
@@ -297,13 +297,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const select = document.createElement("select");
             select.classList.add("schedule-select");
             select.id = `subject-${r}.${c+1}`;
-            select.style.flex = "1";
 
             ["", "Italiano", "Storia", "Inglese", "Matematica", "C. Mate", "Informatica", "Telecom", "TPSI", "Sistemi", "Motoria", "Religione"].forEach(m => {
                const opt = document.createElement("option");
                opt.value = m;
                opt.textContent = m || "---";
-               opt.style = "text-align:center";
                select.appendChild(opt);
             });
 
