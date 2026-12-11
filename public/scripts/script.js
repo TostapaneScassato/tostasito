@@ -2,9 +2,19 @@ const sessionPromise = fetch("/api/me")
    .then(r => r.json())
    .catch(() => ({ logged_in: false }));
 
+const SETTINGS_STORAGE_KEY = "settings";
+
+function readLocalSettings() {
+   try {
+      return JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY)) || {};
+   } catch {
+      return {};
+   }
+}
+
 async function loadSettings() {
    const session = await sessionPromise;
-   if (!session.logged_in) return null;
+   if (!session.logged_in) return readLocalSettings();
    
    const res = await fetch("/api/settings");
    if (!res.ok) return null;
@@ -13,7 +23,12 @@ async function loadSettings() {
 
 async function saveSettings(obj) {
    const session = await sessionPromise;
-   if (!session.logged_in) return null;
+
+   if (!session.logged_in) {
+      const settings = { ...readLocalSettings(), ...obj };
+      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+      return;
+   }
 
    await fetch("/api/settings", {
       method: "POST",

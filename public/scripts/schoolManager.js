@@ -183,8 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
          if (v.data < oggi) {
                verifiche.splice(index, 1);
-               if (typeof saveSettings === "function") saveSettings({ verifiche: JSON.stringify(verifiche) });
-               else localStorage.setItem("verifiche", JSON.stringify(verifiche));
+               saveSettings({ verifiche: JSON.stringify(verifiche) });
                aggiornaLista();
          }
       })  
@@ -213,8 +212,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
          deleteBtn.addEventListener("click", () => {
                verifiche.splice(index, 1);
-               if (typeof saveSettings === "function") saveSettings({ verifiche: JSON.stringify(verifiche) });
-               else localStorage.setItem("verifiche", JSON.stringify(verifiche));
+               saveSettings({ verifiche: JSON.stringify(verifiche) });
                aggiornaLista();
          });
 
@@ -222,21 +220,6 @@ document.addEventListener("DOMContentLoaded", () => {
          div.appendChild(info);
          lista.appendChild(div);
       });
-   }
-
-   if (typeof loadSettings === "function") {
-      loadSettings().then(settings => {
-         verifiche = JSON.parse(settings?.verifiche || "[]")
-         ordinaVerifichePerData();
-         aggiornaLista();
-      }).catch(() => {
-         verifiche = JSON.parse(localStorage.getItem("verifiche") || "[]");
-         ordinaVerifichePerData();
-         aggiornaLista();
-      });
-   } else {
-      verifiche = JSON.parse(localStorage.getItem("verifiche") || "[]");
-      aggiornaLista();
    }
 
    function apriPopup() {
@@ -269,8 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
       
       verifiche.push({data, materia, interrogazione});
       ordinaVerifichePerData();
-      if (typeof saveSettings === "function") saveSettings({ verifiche: JSON.stringify(verifiche) });
-      else localStorage.setItem("verifiche", JSON.stringify(verifiche));
+      saveSettings({ verifiche: JSON.stringify(verifiche) });
 
       chiudiPopup();
 
@@ -332,26 +314,12 @@ document.addEventListener("DOMContentLoaded", () => {
             rowDiv.appendChild(select);
             select.addEventListener("change", () => {
                orario[select.id] = select.value;
-               if (typeof saveSettings === "function") saveSettings({ orario: JSON.stringify(orario) });
-               else localStorage.setItem("orario", JSON.stringify(orario));
+               saveSettings({ orario: JSON.stringify(orario) });
             });
          });
 
          scheduleFormDiv.appendChild(rowDiv);
       });
-   }
-   
-   if (typeof loadSettings === "function") {
-      loadSettings().then(settings => {
-         orario = JSON.parse(settings?.orario || "{}");
-         caricaOrario();
-      }).catch(() => {
-         orario = JSON.parse(localStorage.getItem("orario") || "{}");
-         caricaOrario();
-      });
-   } else {
-      orario = JSON.parse(localStorage.getItem("orario") || "{}");
-      caricaOrario();
    }
 
    function salvaOrario() {
@@ -359,8 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
       orario = {};
       scheduleSelects.forEach(sel => orario[sel.id] = sel.value);
       
-      if (typeof saveSettings === "function") saveSettings({ orario: JSON.stringify(orario) });
-      else localStorage.setItem("orario", JSON.stringify(orario));
+      saveSettings({ orario: JSON.stringify(orario) });
       caricaOrario();
    }
 
@@ -383,4 +350,13 @@ document.addEventListener("DOMContentLoaded", () => {
       scheduleOverlay.classList.add("hidden");
       caricaOrario();
    });
+
+   loadSettings()
+      .then(settings => {
+         verifiche = JSON.parse(settings?.verifiche || "[]");
+         orario    = JSON.parse(settings?.orario    || "{}");
+         ordinaVerifichePerData();
+         aggiornaLista();
+         caricaOrario();
+      }).catch(console.error);
 })
