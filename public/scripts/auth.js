@@ -140,8 +140,13 @@ if (registerForm) {
 
 const logoutButton = document.getElementById("logoutButton");
 
-if (logoutButton) logoutButton.addEventListener("click", () => {
-   logout();
+logoutButton?.addEventListener("click", async () => {
+   const loggedOut = await logout().catch(() => false);
+
+   if (!loggedOut) {
+      alert("Logout failed, try again");
+      return;
+   }
    
    window.location.href = "/home";
 })
